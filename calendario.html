@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calendário AIBOP 2026 - SIBB Birigui</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e variáveis */
+        :root {
+            --primary: #1a4b8c;
+            --primary-dark: #0d3a6e;
+            --secondary: #e63946;
+            --accent: #2a9d8f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.5;
+            color: var(--dark);
+            background-color: #f5f7fb;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Header mobile-first */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .church-info {
+            flex: 1;
+        }
+
+        .church-info h1 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+
+        .church-info p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Controles de navegação - Mobile */
+        .nav-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .month-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border-radius: var(--radius);
+            padding: 0.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+            background: var(--primary-dark);
+        }
+
+        .current-month {
+            text-align: center;
+            flex: 1;
+            padding: 0 0.5rem;
+        }
+
+        .current-month h2 {
+            font-size: 1.25rem;
+            color: var(--dark);
+        }
+
+        .current-month p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Toggle de visualização */
+        .view-toggle {
+            display: flex;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .view-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .view-btn:not(.active):active {
+            background: var(--light-gray);
+        }
+
+        /* Filtros mobile */
+        .filters-container {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .filters-title {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filters-scroll {
+            display: flex;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            gap: 0.5rem;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filters-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filters-scroll::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 10px;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .filter-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-chip:active {
+            transform: scale(0.98);
+        }
+
+        /* Calendário - Visão mensal (Mobile First) */
+        .calendar-view {
+            display: none;
+        }
+
+        .calendar-view.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .calendar-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: white;
+            border-radius: var(--radius) var(--radius) 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 0.25rem;
+        }
+
+        .day-header {
+            text-align: center;
+            padding: 0.75rem 0.25rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .calendar-day {
+            background: white;
+            border-radius: var(--radius-sm);
+            min-height: 80px;
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .calendar-day.today {
+            background: #e8f4ff;
+            border: 1px solid var(--primary);
+        }
+
+        .day-number {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+            align-self: flex-start;
+        }
+
+        .day-events {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .event-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.25rem;
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .event-indicator .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+
+        .event-preview {
+            font-size: 0.75rem;
+            background: var(--light-gray);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Lista de eventos - Visão lista (Mobile First) */
+        .list-view {
+            display: none;
+        }
+
+        .list-view.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .event-day-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .event-day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .event-date {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .event-day-name {
+            font-size: 0.9rem;
+            color: var(--gray);
+            background: var(--light-gray);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .event-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .event-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-sm);
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .event-item:active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-item.special {
+            border-left-color: var(--secondary);
+            background: #fff5f5;
+        }
+
+        .event-item.holiday {
+            border-left-color: var(--accent);
+            background: #f0f9f8;
+        }
+
+        .event-icon {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .event-content {
+            flex: 1;
+        }
+
+        .event-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+        }
+
+        .event-time {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Modal para eventos (Mobile) */
+        .event-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .event-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 1.5rem 1.5rem 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:active {
+            background: var(--light-gray);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--dark);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Desktop optimizations */
+        @media (min-width: 768px) {
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .header-content {
+                gap: 1.5rem;
+            }
+            
+            .logo {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+            
+            .church-info h1 {
+                font-size: 1.75rem;
+            }
+            
+            .container {
+                padding: 2rem;
+            }
+            
+            .nav-controls {
+                flex-direction: row;
+                align-items: center;
+            }
+            
+            .month-navigation {
+                flex: 1;
+            }
+            
+            .view-toggle {
+                width: auto;
+            }
+            
+            .calendar-grid {
+                gap: 0.5rem;
+            }
+            
+            .calendar-day {
+                min-height: 100px;
+                padding: 0.75rem;
+                cursor: pointer;
+            }
+            
+            .calendar-day:hover:not(.empty) {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            }
+            
+            .event-item {
+                cursor: pointer;
+            }
+            
+            .event-item:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            }
+            
+            .filter-chip:hover {
+                background: var(--light-gray);
+            }
+            
+            .filter-chip.active:hover {
+                background: var(--primary-dark);
+            }
+            
+            .nav-btn:hover {
+                background: var(--primary-dark);
+            }
+            
+            .close-modal:hover {
+                background: var(--light-gray);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .calendar-day {
+                min-height: 120px;
+            }
+            
+            .event-preview {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Ajustes para iOS Safari */
+        @supports (-webkit-touch-callout: none) {
+            .calendar-day {
+                min-height: 85px;
+            }
+        }
+
+        /* Dark mode opcional */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --light: #1a1d21;
+                --dark: #f8f9fa;
+                --light-gray: #2d333b;
+                --gray: #8b949e;
+            }
+            
+            body {
+                background-color: #0d1117;
+                color: var(--dark);
+            }
+            
+            .calendar-day, .event-day-card, .month-navigation, 
+            .view-toggle, .filter-chip:not(.active) {
+                background: #161b22;
+                color: var(--dark);
+            }
+            
+            .day-number, .event-date, .modal-title {
+                color: var(--dark);
+            }
+            
+            .event-item {
+                background: #1a1d21;
+            }
+            
+            .modal-content {
+                background: #161b22;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">SIBB</div>
+            <div class="church-info">
+                <h1>Calendário AIBOP 2026</h1>
+                <p>Segunda Igreja Batista de Birigui</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal -->
+    <main class="container">
+        <!-- Controles de navegação -->
+        <div class="nav-controls">
+            <div class="month-navigation">
+                <button class="nav-btn" id="prev-month">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="current-month">
+                    <h2 id="current-month-title">Janeiro 2026</h2>
+                    <p id="month-theme">Confratenização Universal</p>
+                </div>
+                <button class="nav-btn" id="next-month">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="view-toggle">
+                <button class="view-btn active" id="month-view-btn">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Mês</span>
+                </button>
+                <button class="view-btn" id="list-view-btn">
+                    <i class="fas fa-list"></i>
+                    <span>Lista</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters-container">
+            <div class="filters-title">
+                <i class="fas fa-filter"></i>
+                <span>Filtrar eventos:</span>
+            </div>
+            <div class="filters-scroll">
+                <div class="filter-chip active" data-filter="all">Todos</div>
+                <div class="filter-chip" data-filter="culto">Cultos</div>
+                <div class="filter-chip" data-filter="jovens">Jovens</div>
+                <div class="filter-chip" data-filter="ceia">Ceia</div>
+                <div class="filter-chip" data-filter="ferias">Férias</div>
+                <div class="filter-chip" data-filter="reuniao">Reuniões</div>
+                <div class="filter-chip" data-filter="especial">Especiais</div>
+                <div class="filter-chip" data-filter="missao">Missões</div>
+            </div>
+        </div>
+
+        <!-- Visualização calendário -->
+        <div id="month-view" class="calendar-view active">
+            <div class="calendar-header">
+                <div class="day-header">DOM</div>
+                <div class="day-header">SEG</div>
+                <div class="day-header">TER</div>
+                <div class="day-header">QUA</div>
+                <div class="day-header">QUI</div>
+                <div class="day-header">SEX</div>
+                <div class="day-header">SÁB</div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Gerado por JavaScript -->
+            </div>
+        </div>
+
+        <!-- Visualização lista -->
+        <div id="list-view" class="list-view">
+            <div class="events-list" id="events-list">
+                <!-- Gerado por JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de eventos -->
+    <div class="event-modal" id="event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-date">1 de Janeiro de 2026</h3>
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-event-list" id="modal-events">
+                    <!-- Eventos carregados dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Segunda Igreja Batista de Birigui</p>
+        <p>Calendário AIBOP 2026 - <span class="footer-logo">SIBB</span></p>
+        <p>Organizado com ❤️ para a comunidade</p>
+    </footer>
+
+    <script>
+        // Dados completos do calendário (todos os meses)
+        const calendarioData = {
+            meses: [
+                {
+                    nome: "Janeiro",
+                    ano: 2026,
+                    tema: "Confratenização Universal",
+                    dias: [
+                        {dia: 1, diaSemana: 4, eventos: ["CONFRATERNIZAÇÃO UNIVERSAL", "Dia Mundial da Paz"]},
+                        {dia: 2, diaSemana: 5, eventos: []},
+                        {dia: 3, diaSemana: 6, eventos: []},
+                        {dia: 4, diaSemana: 0, eventos: ["Férias do Pastor", "Pregação Manhã (Vitor)", "Noite: Caique"]},
+                        {dia: 5, diaSemana: 1, eventos: []},
+                        {dia: 6, diaSemana: 2, eventos: []},
+                        {dia: 7, diaSemana: 3, eventos: []},
+                        {dia: 8, diaSemana: 4, eventos: []},
+                        {dia: 9, diaSemana: 5, eventos: []},
+                        {dia: 10, diaSemana: 6, eventos: []},
+                        {dia: 11, diaSemana: 0, eventos: ["Férias do Pastor", "Pregação manhã (Murici)", "Pregação Nardim (Noite)"]},
+                        {dia: 12, diaSemana: 1, eventos: []},
+                        {dia: 13, diaSemana: 2, eventos: []},
+                        {dia: 14, diaSemana: 3, eventos: []},
+                        {dia: 15, diaSemana: 4, eventos: []},
+                        {dia: 16, diaSemana: 5, eventos: []},
+                        {dia: 17, diaSemana: 6, eventos: ["Atividade dos Jovens em Pereira Barreto"]},
+                        {dia: 18, diaSemana: 0, eventos: ["Férias do Pastor", "Pregação Manhã: Nelsinho", "Pregação - Pr. Ulisses (Noite)"]},
+                        {dia: 19, diaSemana: 1, eventos: []},
+                        {dia: 20, diaSemana: 2, eventos: []},
+                        {dia: 21, diaSemana: 3, eventos: []},
+                        {dia: 22, diaSemana: 4, eventos: []},
+                        {dia: 23, diaSemana: 5, eventos: []},
+                        {dia: 24, diaSemana: 6, eventos: []},
+                        {dia: 25, diaSemana: 0, eventos: []},
+                        {dia: 26, diaSemana: 1, eventos: []},
+                        {dia: 27, diaSemana: 2, eventos: []},
+                        {dia: 28, diaSemana: 3, eventos: []},
+                        {dia: 29, diaSemana: 4, eventos: []},
+                        {dia: 30, diaSemana: 5, eventos: ["VIGILIA DE ORAÇÃO"]},
+                        {dia: 31, diaSemana: 6, eventos: ["REUNIÃO COM Jovens"]}
+                    ]
+                },
+                {
+                    nome: "Fevereiro",
+                    ano: 2026,
+                    tema: "Mês da Aliança Batista Mundial e Missões Mundiais",
+                    dias: [
+                        {dia: 1, diaSemana: 0, eventos: ["CEIA DO SENHOR"]},
+                        {dia: 2, diaSemana: 1, eventos: []},
+                        {dia: 3, diaSemana: 2, eventos: ["Treinamento Teológico", "Com grupo de Comunhão"]},
+                        {dia: 4, diaSemana: 3, eventos: []},
+                        {dia: 5, diaSemana: 4, eventos: []},
+                        {dia: 6, diaSemana: 5, eventos: []},
+                        {dia: 7, diaSemana: 6, eventos: ["Encontro com Jovens"]},
+                        {dia: 8, diaSemana: 0, eventos: ["Dia da Aliança Batista Mundial"]},
+                        {dia: 9, diaSemana: 1, eventos: ["REUNIÃO COM OS LÍDERES DOS PGMS"]},
+                        {dia: 10, diaSemana: 2, eventos: []},
+                        {dia: 11, diaSemana: 3, eventos: []},
+                        {dia: 12, diaSemana: 4, eventos: []},
+                        {dia: 13, diaSemana: 5, eventos: []},
+                        {dia: 14, diaSemana: 6, eventos: ["Retiro de jovens em dias de carnaval"]},
+                        {dia: 15, diaSemana: 0, eventos: ["Retiro de jovens em dias de carnaval"]},
+                        {dia: 16, diaSemana: 1, eventos: ["Retiro de jóvenes em dias de carnaval"]},
+                        {dia: 17, diaSemana: 2, eventos: ["Carnaval", "Retiro de jóvenes em dias de carnaval"]},
+                        {dia: 18, diaSemana: 3, eventos: []},
+                        {dia: 19, diaSemana: 4, eventos: []},
+                        {dia: 20, diaSemana: 5, eventos: []},
+                        {dia: 21, diaSemana: 6, eventos: ["TREINAMENTOS PARA LÍDERES DE PGMS"]},
+                        {dia: 22, diaSemana: 0, eventos: []},
+                        {dia: 23, diaSemana: 1, eventos: ["REUNIÃO COM GRUPOS GESTOR"]},
+                        {dia: 24, diaSemana: 2, eventos: []},
+                        {dia: 25, diaSemana: 3, eventos: []},
+                        {dia: 26, diaSemana: 4, eventos: []},
+                        {dia: 27, diaSemana: 5, eventos: ["VIGILIA DE ORAÇÃO"]},
+                        {dia: 28, diaSemana: 6, eventos: ["Encontro com Jovens"]}
+                    ]
+                },
+                {
+                    nome: "Março",
+                    ano: 2026,
+                    tema: "",
+                    dias: [
+                        {dia: 1, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA DO SENHOR"]},
+                        {dia: 2, diaSemana: 1, eventos: []},
+                        {dia: 3, diaSemana: 2, eventos: ["Treinamento Teológico", "Com grupo de Comunhão"]},
+                        {dia: 4, diaSemana: 3, eventos: []},
+                        {dia: 5, diaSemana: 4, eventos: []},
+                        {dia: 6, diaSemana: 5, eventos: ["Dia Internacional da Oração", "vigília na Igreja"]},
+                        {dia: 7, diaSemana: 6, eventos: ["Encontro com Jovens"]},
+                        {dia: 8, diaSemana: 0, eventos: ["CAFÉ EM COMEMORAÇÃO AO DIA DAS MULHERES (MANHÃ)"]},
+                        {dia: 9, diaSemana: 1, eventos: []},
+                        {dia: 10, diaSemana: 2, eventos: []},
+                        {dia: 11, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 12, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 13, diaSemana: 5, eventos: []},
+                        {dia: 14, diaSemana: 6, eventos: ["Encontro com Jovens"]},
+                        {dia: 15, diaSemana: 0, eventos: []},
+                        {dia: 16, diaSemana: 1, eventos: []},
+                        {dia: 17, diaSemana: 2, eventos: ["REUNIÃO COM O GRUPO GESTOR"]},
+                        {dia: 18, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 19, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 20, diaSemana: 5, eventos: []},
+                        {dia: 21, diaSemana: 6, eventos: ["Culto de Aniversário da SIBB"]},
+                        {dia: 22, diaSemana: 0, eventos: ["Data da organização da 2ª Igreja Batista de Birigui (1986) 40 ANOS. Pr. Silvio - Araçatuba", "BATISMO"]},
+                        {dia: 23, diaSemana: 1, eventos: []},
+                        {dia: 24, diaSemana: 2, eventos: []},
+                        {dia: 25, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 26, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 27, diaSemana: 5, eventos: []},
+                        {dia: 28, diaSemana: 6, eventos: ["Encontro com Jovens"]},
+                        {dia: 29, diaSemana: 0, eventos: ["ASSEMBLÉIA ORDINÁRIA"]},
+                        {dia: 30, diaSemana: 1, eventos: []},
+                        {dia: 31, diaSemana: 2, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Abril",
+                    ano: 2026,
+                    tema: "MISSÕES MUNDIAIS",
+                    dias: [
+                        {dia: 1, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 2, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 3, diaSemana: 5, eventos: []},
+                        {dia: 4, diaSemana: 6, eventos: []},
+                        {dia: 5, diaSemana: 0, eventos: ["Páscoa", "CELEBRAÇÃO DA CEIA"]},
+                        {dia: 6, diaSemana: 1, eventos: []},
+                        {dia: 7, diaSemana: 2, eventos: ["Treinamento Teológico", "Com grupo de Comunhão"]},
+                        {dia: 8, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 9, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 10, diaSemana: 5, eventos: []},
+                        {dia: 11, diaSemana: 6, eventos: []},
+                        {dia: 12, diaSemana: 0, eventos: ["MISSÕES MUNDIAIS"]},
+                        {dia: 13, diaSemana: 1, eventos: []},
+                        {dia: 14, diaSemana: 2, eventos: []},
+                        {dia: 15, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 16, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 17, diaSemana: 5, eventos: []},
+                        {dia: 18, diaSemana: 6, eventos: ["Dia do Amigo", "Intercâmbio dos Jovens Aibop"]},
+                        {dia: 19, diaSemana: 0, eventos: ["Missões mundiais (Fazer um Bazar)"]},
+                        {dia: 20, diaSemana: 1, eventos: []},
+                        {dia: 21, diaSemana: 2, eventos: ["Aniversário do Pastor"]},
+                        {dia: 22, diaSemana: 3, eventos: []},
+                        {dia: 23, diaSemana: 4, eventos: []},
+                        {dia: 24, diaSemana: 5, eventos: []},
+                        {dia: 25, diaSemana: 6, eventos: []},
+                        {dia: 26, diaSemana: 0, eventos: ["Missões Mundiais (Fazer uma cantina Missionária)"]},
+                        {dia: 27, diaSemana: 1, eventos: []},
+                        {dia: 28, diaSemana: 2, eventos: []},
+                        {dia: 29, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 30, diaSemana: 4, eventos: ["Dia Nacional da Mulher", "PGM"]}
+                    ]
+                },
+                {
+                    nome: "Maio",
+                    ano: 2026,
+                    tema: "MÊS DA FAMÍLIA",
+                    dias: [
+                        {dia: 1, diaSemana: 5, eventos: ["DIA DO TRABALHADOR"]},
+                        {dia: 2, diaSemana: 6, eventos: []},
+                        {dia: 3, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA"]},
+                        {dia: 4, diaSemana: 1, eventos: []},
+                        {dia: 5, diaSemana: 2, eventos: ["Treinamento Teológico", "Com grupo de Comunhão"]},
+                        {dia: 6, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 7, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 8, diaSemana: 5, eventos: []},
+                        {dia: 9, diaSemana: 6, eventos: []},
+                        {dia: 10, diaSemana: 0, eventos: []},
+                        {dia: 11, diaSemana: 1, eventos: []},
+                        {dia: 12, diaSemana: 2, eventos: []},
+                        {dia: 13, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 14, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 15, diaSemana: 5, eventos: ["Dia Internacional da família"]},
+                        {dia: 16, diaSemana: 6, eventos: []},
+                        {dia: 17, diaSemana: 0, eventos: []},
+                        {dia: 18, diaSemana: 1, eventos: []},
+                        {dia: 19, diaSemana: 2, eventos: []},
+                        {dia: 20, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 21, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 22, diaSemana: 5, eventos: []},
+                        {dia: 23, diaSemana: 6, eventos: []},
+                        {dia: 24, diaSemana: 0, eventos: ["Congresso da Família SIBB", "P. MURILO ANTONIO DE IB DE BEBEDOURO"]},
+                        {dia: 25, diaSemana: 1, eventos: []},
+                        {dia: 26, diaSemana: 2, eventos: []},
+                        {dia: 27, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 28, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 29, diaSemana: 5, eventos: []},
+                        {dia: 30, diaSemana: 6, eventos: []},
+                        {dia: 31, diaSemana: 0, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Junho",
+                    ano: 2026,
+                    tema: "MÊS DO PASTOR",
+                    dias: [
+                        {dia: 1, diaSemana: 1, eventos: []},
+                        {dia: 2, diaSemana: 2, eventos: ["Treinamento Teológico", "Com grupo de Comunhão"]},
+                        {dia: 3, diaSemana: 3, eventos: []},
+                        {dia: 4, diaSemana: 4, eventos: ["Corpus Cristi"]},
+                        {dia: 5, diaSemana: 5, eventos: []},
+                        {dia: 6, diaSemana: 6, eventos: []},
+                        {dia: 7, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA"]},
+                        {dia: 8, diaSemana: 1, eventos: []},
+                        {dia: 9, diaSemana: 2, eventos: []},
+                        {dia: 10, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 11, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 12, diaSemana: 5, eventos: ["Dia dos namorados"]},
+                        {dia: 13, diaSemana: 6, eventos: []},
+                        {dia: 14, diaSemana: 0, eventos: []},
+                        {dia: 15, diaSemana: 1, eventos: []},
+                        {dia: 16, diaSemana: 2, eventos: []},
+                        {dia: 17, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 18, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 19, diaSemana: 5, eventos: []},
+                        {dia: 20, diaSemana: 6, eventos: ["ATIVIDADE COM CASAIS"]},
+                        {dia: 21, diaSemana: 0, eventos: []},
+                        {dia: 22, diaSemana: 1, eventos: []},
+                        {dia: 23, diaSemana: 2, eventos: []},
+                        {dia: 24, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 25, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 26, diaSemana: 5, eventos: []},
+                        {dia: 27, diaSemana: 6, eventos: []},
+                        {dia: 28, diaSemana: 0, eventos: []},
+                        {dia: 29, diaSemana: 1, eventos: []},
+                        {dia: 30, diaSemana: 2, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Julho",
+                    ano: 2026,
+                    tema: "MÊS DE MISSÕES LOCAIS",
+                    dias: [
+                        {dia: 1, diaSemana: 3, eventos: ["ENCERRAMENTO DO PGM NO SEMESTRE"]},
+                        {dia: 2, diaSemana: 4, eventos: []},
+                        {dia: 3, diaSemana: 5, eventos: []},
+                        {dia: 4, diaSemana: 6, eventos: ["INCIO DE ATIVIDADES DE MISSÕES LOCAIS", "EVANGELISMO NO BAIRRO"]},
+                        {dia: 5, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA", "FÉRIAS -CRIANÇAS"]},
+                        {dia: 6, diaSemana: 1, eventos: []},
+                        {dia: 7, diaSemana: 2, eventos: []},
+                        {dia: 8, diaSemana: 3, eventos: []},
+                        {dia: 9, diaSemana: 4, eventos: ["Dia da Revolução Constitucionalista"]},
+                        {dia: 10, diaSemana: 5, eventos: []},
+                        {dia: 11, diaSemana: 6, eventos: ["EVANGELÇISMO NO BAIRRO"]},
+                        {dia: 12, diaSemana: 0, eventos: ["FÉRIAS CRIANÇAS"]},
+                        {dia: 13, diaSemana: 1, eventos: []},
+                        {dia: 14, diaSemana: 2, eventos: []},
+                        {dia: 15, diaSemana: 3, eventos: []},
+                        {dia: 16, diaSemana: 4, eventos: []},
+                        {dia: 17, diaSemana: 5, eventos: []},
+                        {dia: 18, diaSemana: 6, eventos: ["ATIVIDADES NAS PRAÇAS DA CIDADE"]},
+                        {dia: 19, diaSemana: 0, eventos: ["FÉRIAS CRIANÇAS"]},
+                        {dia: 20, diaSemana: 1, eventos: []},
+                        {dia: 21, diaSemana: 2, eventos: []},
+                        {dia: 22, diaSemana: 3, eventos: []},
+                        {dia: 23, diaSemana: 4, eventos: []},
+                        {dia: 24, diaSemana: 5, eventos: []},
+                        {dia: 25, diaSemana: 6, eventos: ["FEIRINHA MISSIONÁRIA"]},
+                        {dia: 26, diaSemana: 0, eventos: ["MINISTRAÇÃO DE UM Missionária Sonia de Piracicaba -- JMN", "FÉRIAS CRIANÇAS"]},
+                        {dia: 27, diaSemana: 1, eventos: []},
+                        {dia: 28, diaSemana: 2, eventos: []},
+                        {dia: 29, diaSemana: 3, eventos: []},
+                        {dia: 30, diaSemana: 4, eventos: []},
+                        {dia: 31, diaSemana: 5, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Agosto",
+                    ano: 2026,
+                    tema: "MÊS DA JUVENTUDE / ADOLESCENTES BATISTA",
+                    dias: [
+                        {dia: 1, diaSemana: 6, eventos: ["RETIRO ESPIRITUAL COM JOVENS"]},
+                        {dia: 2, diaSemana: 0, eventos: ["CELEBRAÇÃO DE CEIA"]},
+                        {dia: 3, diaSemana: 1, eventos: []},
+                        {dia: 4, diaSemana: 2, eventos: []},
+                        {dia: 5, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 6, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 7, diaSemana: 5, eventos: []},
+                        {dia: 8, diaSemana: 6, eventos: ["ENCONTO COM JOVENS NA IGREJA"]},
+                        {dia: 9, diaSemana: 0, eventos: ["CELEBRAÇÃO DOS DIAS DOS PAIS"]},
+                        {dia: 10, diaSemana: 1, eventos: []},
+                        {dia: 11, diaSemana: 2, eventos: []},
+                        {dia: 12, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 13, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 14, diaSemana: 5, eventos: []},
+                        {dia: 15, diaSemana: 6, eventos: ["Dia dos Solteiros", "Intercâmbio dos Jovens Aibop"]},
+                        {dia: 16, diaSemana: 0, eventos: ["Culto celebrando dia dos Jovens"]},
+                        {dia: 17, diaSemana: 1, eventos: []},
+                        {dia: 18, diaSemana: 2, eventos: []},
+                        {dia: 19, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 20, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 21, diaSemana: 5, eventos: []},
+                        {dia: 22, diaSemana: 6, eventos: ["Dia de comunhão com os jovens SIBB"]},
+                        {dia: 23, diaSemana: 0, eventos: []},
+                        {dia: 24, diaSemana: 1, eventos: []},
+                        {dia: 25, diaSemana: 2, eventos: []},
+                        {dia: 26, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 27, diaSemana: 4, eventos: ["Dia do Psicólogo", "PGM"]},
+                        {dia: 28, diaSemana: 5, eventos: []},
+                        {dia: 29, diaSemana: 6, eventos: ["Encontro dos jovens na Igreja"]},
+                        {dia: 30, diaSemana: 0, eventos: []},
+                        {dia: 31, diaSemana: 1, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Setembro",
+                    ano: 2026,
+                    tema: "MÊS DE MISSÕES NACIONAIS",
+                    dias: [
+                        {dia: 1, diaSemana: 2, eventos: []},
+                        {dia: 2, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 3, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 4, diaSemana: 5, eventos: []},
+                        {dia: 5, diaSemana: 6, eventos: []},
+                        {dia: 6, diaSemana: 0, eventos: ["CELEBRAÇÃO DE MISSÇOES NACIONAIS", "Cantina Missionária", "Dia de Missões Nacionais"]},
+                        {dia: 7, diaSemana: 1, eventos: ["INDEPENDÊNCIA DO BRASIL"]},
+                        {dia: 8, diaSemana: 2, eventos: []},
+                        {dia: 9, diaSemana: 3, eventos: []},
+                        {dia: 10, diaSemana: 4, eventos: []},
+                        {dia: 11, diaSemana: 5, eventos: ["VIGILIA DE ORAÇÃO"]},
+                        {dia: 12, diaSemana: 6, eventos: []},
+                        {dia: 13, diaSemana: 0, eventos: ["MISSÕES ANCIONAIS", "BAZAR MISSONÁRIO"]},
+                        {dia: 14, diaSemana: 1, eventos: []},
+                        {dia: 15, diaSemana: 2, eventos: ["REUNIÃO COM GRUPO GESTOR"]},
+                        {dia: 16, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 17, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 18, diaSemana: 5, eventos: []},
+                        {dia: 19, diaSemana: 6, eventos: ["CULTO DA MULÇHERES CHÁ DE PRIMAVERA"]},
+                        {dia: 20, diaSemana: 0, eventos: ["MISSÕES NACIONAIS", "ENCERRAMENTO"]},
+                        {dia: 21, diaSemana: 1, eventos: []},
+                        {dia: 22, diaSemana: 2, eventos: []},
+                        {dia: 23, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 24, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 25, diaSemana: 5, eventos: []},
+                        {dia: 26, diaSemana: 6, eventos: ["CRIANÇAS: Noite do Pijama"]},
+                        {dia: 27, diaSemana: 0, eventos: []},
+                        {dia: 28, diaSemana: 1, eventos: []},
+                        {dia: 29, diaSemana: 2, eventos: []},
+                        {dia: 30, diaSemana: 3, eventos: ["PGM"]}
+                    ]
+                },
+                {
+                    nome: "Outubro",
+                    ano: 2026,
+                    tema: "MÊS DAS CRIANÇAS -- LAR BATISTA - FEIRA DO CORAÇÃO",
+                    dias: [
+                        {dia: 1, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 2, diaSemana: 5, eventos: []},
+                        {dia: 3, diaSemana: 6, eventos: []},
+                        {dia: 4, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA"]},
+                        {dia: 5, diaSemana: 1, eventos: []},
+                        {dia: 6, diaSemana: 2, eventos: []},
+                        {dia: 7, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 8, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 9, diaSemana: 5, eventos: []},
+                        {dia: 10, diaSemana: 6, eventos: ["FESTAS DAS CRIANÇAS"]},
+                        {dia: 11, diaSemana: 0, eventos: ["FESTA DAS CRIANÇAS"]},
+                        {dia: 12, diaSemana: 1, eventos: []},
+                        {dia: 13, diaSemana: 2, eventos: []},
+                        {dia: 14, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 15, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 16, diaSemana: 5, eventos: []},
+                        {dia: 17, diaSemana: 6, eventos: []},
+                        {dia: 18, diaSemana: 0, eventos: []},
+                        {dia: 19, diaSemana: 1, eventos: []},
+                        {dia: 20, diaSemana: 2, eventos: ["Dia da Consciência Negra"]},
+                        {dia: 21, diaSemana: 3, eventos: []},
+                        {dia: 22, diaSemana: 4, eventos: []},
+                        {dia: 23, diaSemana: 5, eventos: []},
+                        {dia: 24, diaSemana: 6, eventos: []},
+                        {dia: 25, diaSemana: 0, eventos: ["ASSEMBLÉIA GERAL"]},
+                        {dia: 26, diaSemana: 1, eventos: []},
+                        {dia: 27, diaSemana: 2, eventos: []},
+                        {dia: 28, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 29, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 30, diaSemana: 5, eventos: []},
+                        {dia: 31, diaSemana: 6, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Novembro",
+                    ano: 2026,
+                    tema: "MISSÕES REGIONAIS + ASSEMBLÉIA ANUAL/AIBOP",
+                    dias: [
+                        {dia: 1, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA"]},
+                        {dia: 2, diaSemana: 1, eventos: []},
+                        {dia: 3, diaSemana: 2, eventos: []},
+                        {dia: 4, diaSemana: 3, eventos: []},
+                        {dia: 5, diaSemana: 4, eventos: []},
+                        {dia: 6, diaSemana: 5, eventos: []},
+                        {dia: 7, diaSemana: 6, eventos: []},
+                        {dia: 8, diaSemana: 0, eventos: ["MISSÕES REGIONAIS", "CANTINA MISSIONÁRIA"]},
+                        {dia: 9, diaSemana: 1, eventos: []},
+                        {dia: 10, diaSemana: 2, eventos: []},
+                        {dia: 11, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 12, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 13, diaSemana: 5, eventos: []},
+                        {dia: 14, diaSemana: 6, eventos: ["ENCONTRO HOMENS DE HONRA"]},
+                        {dia: 15, diaSemana: 0, eventos: ["MISSÕES REGIONAIS"]},
+                        {dia: 16, diaSemana: 1, eventos: []},
+                        {dia: 17, diaSemana: 2, eventos: []},
+                        {dia: 18, diaSemana: 3, eventos: []},
+                        {dia: 19, diaSemana: 4, eventos: []},
+                        {dia: 20, diaSemana: 5, eventos: ["Dia da Consciência Negra"]},
+                        {dia: 21, diaSemana: 6, eventos: ["Intercâmbio dos Jovens Aibop"]},
+                        {dia: 22, diaSemana: 0, eventos: ["MISSÕES REGIONAIS", "ASSEMBLÉIA GERAL"]},
+                        {dia: 23, diaSemana: 1, eventos: []},
+                        {dia: 24, diaSemana: 2, eventos: []},
+                        {dia: 25, diaSemana: 3, eventos: ["PGM"]},
+                        {dia: 26, diaSemana: 4, eventos: ["PGM"]},
+                        {dia: 27, diaSemana: 5, eventos: []},
+                        {dia: 28, diaSemana: 6, eventos: ["BAZER MISSONÁRIO"]},
+                        {dia: 29, diaSemana: 0, eventos: ["MINISTÉRIO DE DISCIPULADO", "MINI CONGRESSO TEOLÓGICO -- A VOLTA DE JESUS"]},
+                        {dia: 30, diaSemana: 1, eventos: []}
+                    ]
+                },
+                {
+                    nome: "Dezembro",
+                    ano: 2026,
+                    tema: "MÊS DE MISSÕES REGIONAIS + NATAL DE JESUS",
+                    dias: [
+                        {dia: 1, diaSemana: 2, eventos: []},
+                        {dia: 2, diaSemana: 3, eventos: []},
+                        {dia: 3, diaSemana: 4, eventos: ["ENCERRAMENTO DE PGMS"]},
+                        {dia: 4, diaSemana: 5, eventos: []},
+                        {dia: 5, diaSemana: 6, eventos: []},
+                        {dia: 6, diaSemana: 0, eventos: ["CELEBRAÇÃO DA CEIA", "Encerramento com crianças"]},
+                        {dia: 7, diaSemana: 1, eventos: []},
+                        {dia: 8, diaSemana: 2, eventos: []},
+                        {dia: 9, diaSemana: 3, eventos: []},
+                        {dia: 10, diaSemana: 4, eventos: []},
+                        {dia: 11, diaSemana: 5, eventos: []},
+                        {dia: 12, diaSemana: 6, eventos: ["ENCONTRO DE JOVENS GRATIDÃO"]},
+                        {dia: 13, diaSemana: 0, eventos: ["Dia da Bíblia"]},
+                        {dia: 14, diaSemana: 1, eventos: []},
+                        {dia: 15, diaSemana: 2, eventos: []},
+                        {dia: 16, diaSemana: 3, eventos: []},
+                        {dia: 17, diaSemana: 4, eventos: []},
+                        {dia: 18, diaSemana: 5, eventos: []},
+                        {dia: 19, diaSemana: 6, eventos: ["CULTO DA MULHERES", "CELEBRANDO A AMIZADE"]},
+                        {dia: 20, diaSemana: 0, eventos: []},
+                        {dia: 21, diaSemana: 1, eventos: []},
+                        {dia: 22, diaSemana: 2, eventos: []},
+                        {dia: 23, diaSemana: 3, eventos: []},
+                        {dia: 24, diaSemana: 4, eventos: []},
+                        {dia: 25, diaSemana: 5, eventos: ["NATAL DE JESUS"]},
+                        {dia: 26, diaSemana: 6, eventos: []},
+                        {dia: 27, diaSemana: 0, eventos: []},
+                        {dia: 28, diaSemana: 1, eventos: []},
+                        {dia: 29, diaSemana: 2, eventos: []},
+                        {dia: 30, diaSemana: 3, eventos: ["Virada do Ano"]},
+                        {dia: 31, diaSemana: 4, eventos: []}
+                    ]
+                }
+            ]
+        };
+
+        // Estado da aplicação
+        let currentMonthIndex = 0;
+        let currentView = 'month';
+        let currentFilter = 'all';
+        let diasSemana = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+        let nomesMeses = [
+            'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+        ];
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Renderizar o mês atual
+            renderMonth();
+            
+            // Configurar swipe para navegação móvel
+            setupSwipeNavigation();
+        });
+
+        // Configurar eventos dos botões
+        function setupEventListeners() {
+            // Navegação de mês
+            document.getElementById('prev-month').addEventListener('click', goToPreviousMonth);
+            document.getElementById('next-month').addEventListener('click', goToNextMonth);
+            
+            // Alternar visualização
+            document.getElementById('month-view-btn').addEventListener('click', function() {
+                switchView('month');
+            });
+            
+            document.getElementById('list-view-btn').addEventListener('click', function() {
+                switchView('list');
+            });
+            
+            // Filtros
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    setFilter(filter);
+                });
+            });
+            
+            // Modal
+            document.getElementById('close-modal').addEventListener('click', closeModal);
+            document.getElementById('event-modal').addEventListener('click', function(e) {
+                if (e.target === this) closeModal();
+            });
+            
+            // Teclado para navegação
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') goToPreviousMonth();
+                if (e.key === 'ArrowRight') goToNextMonth();
+                if (e.key === 'Escape') closeModal();
+            });
+        }
+
+        // Configurar navegação por swipe (mobile)
+        function setupSwipeNavigation() {
+            let startX = 0;
+            let endX = 0;
+            
+            const calendarContainer = document.querySelector('.calendar-grid') || document.querySelector('.events-list');
+            
+            if (calendarContainer) {
+                calendarContainer.addEventListener('touchstart', function(e) {
+                    startX = e.changedTouches[0].screenX;
+                }, {passive: true});
+                
+                calendarContainer.addEventListener('touchend', function(e) {
+                    endX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, {passive: true});
+            }
+            
+            function handleSwipe() {
+                const threshold = 50;
+                const diff = startX - endX;
+                
+                if (Math.abs(diff) > threshold) {
+                    if (diff > 0) {
+                        // Swipe para esquerda = próximo mês
+                        goToNextMonth();
+                    } else {
+                        // Swipe para direita = mês anterior
+                        goToPreviousMonth();
+                    }
+                }
+            }
+        }
+
+        // Navegação entre meses
+        function goToPreviousMonth() {
+            currentMonthIndex = (currentMonthIndex - 1 + calendarioData.meses.length) % calendarioData.meses.length;
+            renderMonth();
+            
+            // Feedback tátil para mobile
+            const btn = document.getElementById('prev-month');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => { btn.style.transform = ''; }, 150);
+        }
+
+        function goToNextMonth() {
+            currentMonthIndex = (currentMonthIndex + 1) % calendarioData.meses.length;
+            renderMonth();
+            
+            // Feedback tátil para mobile
+            const btn = document.getElementById('next-month');
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => { btn.style.transform = ''; }, 150);
+        }
+
+        // Alternar entre visualização mês/lista
+        function switchView(view) {
+            currentView = view;
+            
+            // Atualizar botões
+            document.getElementById('month-view-btn').classList.toggle('active', view === 'month');
+            document.getElementById('list-view-btn').classList.toggle('active', view === 'list');
+            
+            // Mostrar/ocultar visualizações
+            document.getElementById('month-view').classList.toggle('active', view === 'month');
+            document.getElementById('list-view').classList.toggle('active', view === 'list');
+            
+            // Renderizar a visualização selecionada
+            if (view === 'month') {
+                renderCalendarGrid();
+            } else {
+                renderEventsList();
+            }
+        }
+
+        // Definir filtro atual
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Atualizar UI dos filtros
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.toggle('active', chip.getAttribute('data-filter') === filter);
+            });
+            
+            // Re-renderizar com o filtro aplicado
+            if (currentView === 'month') {
+                renderCalendarGrid();
+            } else {
+                renderEventsList();
+            }
+        }
+
+        // Renderizar o mês atual
+        function renderMonth() {
+            const mes = calendarioData.meses[currentMonthIndex];
+            
+            // Atualizar título do mês
+            document.getElementById('current-month-title').textContent = `${mes.nome} ${mes.ano}`;
+            document.getElementById('month-theme').textContent = mes.tema || '';
+            
+            // Renderizar a visualização atual
+            if (currentView === 'month') {
+                renderCalendarGrid();
+            } else {
+                renderEventsList();
+            }
+        }
+
+        // Renderizar grade do calendário
+        function renderCalendarGrid() {
+            const mes = calendarioData.meses[currentMonthIndex];
+            const grid = document.getElementById('calendar-grid');
+            
+            // Limpar grade
+            grid.innerHTML = '';
+            
+            // Adicionar dias vazios no início (se necessário)
+            const primeiroDia = mes.dias[0].diaSemana;
+            for (let i = 0; i < primeiroDia; i++) {
+                grid.appendChild(createEmptyDay());
+            }
+            
+            // Adicionar dias do mês
+            mes.dias.forEach(diaData => {
+                grid.appendChild(createDayElement(diaData, mes));
+            });
+        }
+
+        // Criar elemento de dia vazio
+        function createEmptyDay() {
+            const day = document.createElement('div');
+            day.className = 'calendar-day empty';
+            return day;
+        }
+
+        // Criar elemento de dia com eventos
+        function createDayElement(diaData, mes) {
+            const day = document.createElement('div');
+            day.className = 'calendar-day';
+            
+            // Verificar se é hoje (para demonstração, não implementado)
+            const today = new Date();
+            if (mes.nome === nomesMeses[today.getMonth()] && diaData.dia === today.getDate()) {
+                day.classList.add('today');
+            }
+            
+            // Número do dia
+            const dayNumber = document.createElement('div');
+            dayNumber.className = 'day-number';
+            dayNumber.textContent = diaData.dia;
+            day.appendChild(dayNumber);
+            
+            // Eventos filtrados
+            const eventosFiltrados = filtrarEventos(diaData.eventos);
+            
+            if (eventosFiltrados.length > 0) {
+                // Indicador de eventos (mobile-first)
+                const eventIndicator = document.createElement('div');
+                eventIndicator.className = 'event-indicator';
+                eventIndicator.innerHTML = `<span class="dot"></span> ${eventosFiltrados.length} evento${eventosFiltrados.length > 1 ? 's' : ''}`;
+                day.appendChild(eventIndicator);
+                
+                // Primeiro evento como preview (se houver)
+                if (eventosFiltrados[0]) {
+                    const eventPreview = document.createElement('div');
+                    eventPreview.className = 'event-preview';
+                    eventPreview.textContent = eventosFiltrados[0];
+                    day.appendChild(eventPreview);
+                }
+                
+                // Adicionar clique para abrir modal com todos os eventos
+                day.addEventListener('click', function() {
+                    openEventModal(diaData, mes, eventosFiltrados);
+                });
+                
+                // Adicionar classe para indicar que tem eventos
+                day.classList.add('has-events');
+            }
+            
+            return day;
+        }
+
+        // Renderizar lista de eventos
+        function renderEventsList() {
+            const mes = calendarioData.meses[currentMonthIndex];
+            const eventsList = document.getElementById('events-list');
+            
+            // Limpar lista
+            eventsList.innerHTML = '';
+            
+            // Filtrar dias com eventos
+            const diasComEventos = mes.dias.filter(dia => {
+                const eventosFiltrados = filtrarEventos(dia.eventos);
+                return eventosFiltrados.length > 0;
+            });
+            
+            if (diasComEventos.length === 0) {
+                // Mensagem quando não há eventos
+                const emptyMessage = document.createElement('div');
+                emptyMessage.className = 'event-day-card';
+                emptyMessage.innerHTML = `
+                    <div class="event-day-header">
+                        <div class="event-date">Nenhum evento encontrado</div>
+                    </div>
+                    <div class="event-items">
+                        <div class="event-item">
+                            <div class="event-content">
+                                <div class="event-title">Nenhum evento corresponde ao filtro selecionado</div>
+                                <div class="event-time">Tente outro filtro ou mês</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                eventsList.appendChild(emptyMessage);
+            } else {
+                // Adicionar cada dia com eventos
+                diasComEventos.forEach(diaData => {
+                    const eventosFiltrados = filtrarEventos(diaData.eventos);
+                    
+                    if (eventosFiltrados.length > 0) {
+                        eventsList.appendChild(createEventDayCard(diaData, mes, eventosFiltrados));
+                    }
+                });
+            }
+        }
+
+        // Criar card de dia com eventos para lista
+        function createEventDayCard(diaData, mes, eventos) {
+            const dayCard = document.createElement('div');
+            dayCard.className = 'event-day-card';
+            
+            // Cabeçalho com data
+            const header = document.createElement('div');
+            header.className = 'event-day-header';
+            header.innerHTML = `
+                <div class="event-date">${diaData.dia} de ${mes.nome} de ${mes.ano}</div>
+                <div class="event-day-name">${diasSemana[diaData.diaSemana]}</div>
+            `;
+            dayCard.appendChild(header);
+            
+            // Lista de eventos
+            const eventItems = document.createElement('div');
+            eventItems.className = 'event-items';
+            
+            eventos.forEach((evento, index) => {
+                const eventClass = getEventClass(evento);
+                const icon = getEventIcon(evento);
+                
+                const eventItem = document.createElement('div');
+                eventItem.className = `event-item ${eventClass}`;
+                eventItem.innerHTML = `
+                    <div class="event-icon">${icon}</div>
+                    <div class="event-content">
+                        <div class="event-title">${evento}</div>
+                        <div class="event-time">${getEventTime(evento, index)}</div>
+                    </div>
+                `;
+                
+                // Adicionar clique para ver detalhes (em mobile, pode expandir)
+                eventItem.addEventListener('click', function() {
+                    openEventModal(diaData, mes, eventos, index);
+                });
+                
+                eventItems.appendChild(eventItem);
+            });
+            
+            dayCard.appendChild(eventItems);
+            return dayCard;
+        }
+
+        // Filtrar eventos baseado no filtro atual
+        function filtrarEventos(eventos) {
+            if (currentFilter === 'all') return eventos;
+            
+            return eventos.filter(evento => {
+                const eventoLower = evento.toLowerCase();
+                
+                switch(currentFilter) {
+                    case 'culto':
+                        return eventoLower.includes('culto') || 
+                               eventoLower.includes('pregação') || 
+                               eventoLower.includes('celebração') ||
+                               eventoLower.includes('vigilia') ||
+                               eventoLower.includes('batismo');
+                    case 'jovens':
+                        return eventoLower.includes('jovens') || 
+                               eventoLower.includes('jovem') ||
+                               eventoLower.includes('intercâmbio') ||
+                               eventoLower.includes('retiro') && eventoLower.includes('jovens');
+                    case 'ceia':
+                        return eventoLower.includes('ceia');
+                    case 'ferias':
+                        return eventoLower.includes('férias');
+                    case 'reuniao':
+                        return eventoLower.includes('reunião') || 
+                               eventoLower.includes('encontro') || 
+                               eventoLower.includes('assembleia') ||
+                               eventoLower.includes('treinamento');
+                    case 'especial':
+                        return eventoLower.includes('natal') || 
+                               eventoLower.includes('páscoa') || 
+                               eventoLower.includes('aniversário') ||
+                               eventoLower.includes('dia da') ||
+                               eventoLower.includes('dia do') ||
+                               eventoLower.includes('dia mundial') ||
+                               eventoLower.includes('confraternização');
+                    case 'missao':
+                        return eventoLower.includes('missões') || 
+                               eventoLower.includes('missionária') ||
+                               eventoLower.includes('evangelismo') ||
+                               eventoLower.includes('pgm');
+                    default:
+                        return true;
+                }
+            });
+        }
+
+        // Obter classe CSS para evento baseado no tipo
+        function getEventClass(evento) {
+            const eventoLower = evento.toLowerCase();
+            
+            if (eventoLower.includes('natal') || 
+                eventoLower.includes('páscoa') || 
+                eventoLower.includes('aniversário') ||
+                eventoLower.includes('ceia do senhor')) {
+                return 'special';
+            }
+            
+            if (eventoLower.includes('dia da') || 
+                eventoLower.includes('dia do') ||
+                eventoLower.includes('dia mundial') ||
+                eventoLower.includes('feriado')) {
+                return 'holiday';
+            }
+            
+            return '';
+        }
+
+        // Obter ícone para evento
+        function getEventIcon(evento) {
+            const eventoLower = evento.toLowerCase();
+            
+            if (eventoLower.includes('culto') || eventoLower.includes('pregação')) {
+                return '⛪';
+            } else if (eventoLower.includes('ceia')) {
+                return '🍷';
+            } else if (eventoLower.includes('jovens')) {
+                return '👥';
+            } else if (eventoLower.includes('reunião') || eventoLower.includes('encontro')) {
+                return '🤝';
+            } else if (eventoLower.includes('férias')) {
+                return '🏖️';
+            } else if (eventoLower.includes('missões') || eventoLower.includes('missionária')) {
+                return '✝️';
+            } else if (eventoLower.includes('treinamento')) {
+                return '📚';
+            } else if (eventoLower.includes('natal')) {
+                return '🎄';
+            } else if (eventoLower.includes('páscoa')) {
+                return '🐣';
+            } else {
+                return '📅';
+            }
+        }
+
+        // Obter horário estimado para evento
+        function getEventTime(evento, index) {
+            const eventoLower = evento.toLowerCase();
+            
+            if (eventoLower.includes('manhã') || eventoLower.includes('manha')) {
+                return 'Manhã';
+            } else if (eventoLower.includes('noite') || eventoLower.includes('noite:')) {
+                return 'Noite';
+            } else if (eventoLower.includes('tarde')) {
+                return 'Tarde';
+            } else if (eventoLower.includes('vigilia')) {
+                return 'Noite / Madrugada';
+            } else if (index === 0) {
+                return 'Horário a confirmar';
+            } else {
+                return '';
+            }
+        }
+
+        // Abrir modal com eventos do dia
+        function openEventModal(diaData, mes, eventos, selectedIndex = 0) {
+            const modal = document.getElementById('event-modal');
+            const modalDate = document.getElementById('modal-date');
+            const modalEvents = document.getElementById('modal-events');
+            
+            // Data do modal
+            modalDate.textContent = `${diaData.dia} de ${mes.nome} de ${mes.ano} - ${diasSemana[diaData.diaSemana]}`;
+            
+            // Limpar eventos anteriores
+            modalEvents.innerHTML = '';
+            
+            // Adicionar eventos ao modal
+            eventos.forEach((evento, index) => {
+                const eventClass = getEventClass(evento);
+                const icon = getEventIcon(evento);
+                const time = getEventTime(evento, index);
+                
+                const eventItem = document.createElement('div');
+                eventItem.className = `event-item ${eventClass} ${index === selectedIndex ? 'selected' : ''}`;
+                eventItem.innerHTML = `
+                    <div class="event-icon">${icon}</div>
+                    <div class="event-content">
+                        <div class="event-title">${evento}</div>
+                        ${time ? `<div class="event-time">${time}</div>` : ''}
+                    </div>
+                `;
+                modalEvents.appendChild(eventItem);
+            });
+            
+            // Mostrar modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fechar modal
+        function closeModal() {
+            const modal = document.getElementById('event-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Função para ir para um mês específico (útil para adicionar busca)
+        function goToMonth(monthIndex) {
+            currentMonthIndex = monthIndex;
+            renderMonth();
+        }
+
+        // Expor funções para possível extensão
+        window.calendarioApp = {
+            goToMonth,
+            setFilter,
+            switchView,
+            goToPreviousMonth,
+            goToNextMonth,
+            currentMonthIndex: () => currentMonthIndex,
+            currentView: () => currentView,
+            currentFilter: () => currentFilter
+        };
+    </script>
+</body>
+</html>
